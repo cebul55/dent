@@ -1,0 +1,9 @@
+# Keep non-site files (tests, tooling, docs) out of the published GitHub Pages site.
+exclude:
+  - tests
+  - README.md
+  - requirements-dev.txt
+  - .github
+  - .gitignore
+  - .venv
+  - Readme.txt

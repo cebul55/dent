@@ -1,3 +1,0 @@
-User-agent: *
-Disallow:
-Sitemap: https://estetyka-usmiechu.pl/sitemap.xml

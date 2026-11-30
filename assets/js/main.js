@@ -1,344 +1,127 @@
-/**
-* Template Name: Active
-* Template URL: https://bootstrapmade.com/active-bootstrap-website-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
+(function () {
   "use strict";
 
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
+  /** Add .scrolled to <body> once the page is scrolled down */
   function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+    const header = document.querySelector("#header");
+    if (!header || !header.classList.contains("sticky-top")) return;
+    document.body.classList.toggle("scrolled", window.scrollY > 100);
   }
+  document.addEventListener("scroll", toggleScrolled);
+  window.addEventListener("load", toggleScrolled);
 
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+  /** Mobile nav toggle */
+  const navToggle = document.querySelector(".mobile-nav-toggle");
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
+  function toggleMobileNav() {
+    const active = document.body.classList.toggle("mobile-nav-active");
+    navToggle.classList.toggle("bi-list", !active);
+    navToggle.classList.toggle("bi-x", active);
+    navToggle.setAttribute("aria-expanded", String(active));
   }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
+  if (navToggle) {
+    navToggle.addEventListener("click", toggleMobileNav);
+    navToggle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleMobileNav();
       }
     });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
   }
+  document.querySelectorAll("#navmenu a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (document.body.classList.contains("mobile-nav-active")) toggleMobileNav();
+    });
+  });
 
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
+  /** Scroll-to-top button */
+  const scrollTop = document.querySelector(".scroll-top");
   function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+    if (scrollTop) scrollTop.classList.toggle("active", window.scrollY > 100);
+  }
+  if (scrollTop) {
+    scrollTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  window.addEventListener("load", toggleScrollTop);
+  document.addEventListener("scroll", toggleScrollTop);
+
+  /** Swiper sliders */
+  window.addEventListener("load", () => {
+    if (typeof Swiper === "undefined") return;
+    document.querySelectorAll(".init-swiper").forEach((el) => {
+      const config = JSON.parse(el.querySelector(".swiper-config").textContent.trim());
+      new Swiper(el, config);
+    });
+  });
+
+  /** Contact forms (EmailJS) */
+  if (typeof emailjs !== "undefined") {
+    emailjs.init({ publicKey: "bE1GsxcTrQshuRZA7" });
+  }
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function validate(form) {
+    const val = (n) => (form.querySelector('[name="' + n + '"]') || { value: "" }).value.trim();
+    if (!val("from_name") || !val("reply_to") || !val("message")) {
+      showPopup("Proszę wypełnić wszystkie pola.");
+      return false;
     }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
-  }
-  window.addEventListener('load', aosInit);
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Init swiper tabs sliders
-   */
-  function initSwiperTabs() {
-    document
-      .querySelectorAll(".init-swiper-tabs")
-      .forEach(function(swiperElement) {
-        let config = JSON.parse(
-          swiperElement.querySelector(".swiper-config").innerHTML.trim()
-        );
-
-        const dotsContainer = swiperElement
-          .closest("section")
-          .querySelector(".js-custom-dots");
-        if (!dotsContainer) return;
-
-        const customDots = dotsContainer.querySelectorAll("a");
-
-        // Remove the default pagination setting
-        delete config.pagination;
-
-        const swiperInstance = new Swiper(swiperElement, config);
-
-        swiperInstance.on("slideChange", function() {
-          updateSwiperTabsPagination(swiperInstance, customDots);
-        });
-
-        customDots.forEach((dot, index) => {
-          dot.addEventListener("click", function(e) {
-            e.preventDefault();
-            swiperInstance.slideToLoop(index);
-            updateSwiperTabsPagination(swiperInstance, customDots);
-          });
-        });
-
-        updateSwiperTabsPagination(swiperInstance, customDots);
-      });
-  }
-
-  function updateSwiperTabsPagination(swiperInstance, customDots) {
-    const activeIndex = swiperInstance.realIndex;
-    customDots.forEach((dot, index) => {
-      if (index === activeIndex) {
-        dot.classList.add("active");
-      } else {
-        dot.classList.remove("active");
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiperTabs);
-
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  emailjs.init({
-    publicKey: "bE1GsxcTrQshuRZA7",
-  });
-
-  window.onload = function() {
-    try {
-      document.getElementById('contact-form').addEventListener('submit', function(event) {
-        submitMail(event);
-      } );
-    } catch (ignore) {}
-    try {
-      document.getElementById('contact-form-big').addEventListener('submit', function(event) {
-        submitMail(event);
-      } );
-    } catch (ignore) {}
-}
-
-function submitMail(event) {
-  event.preventDefault();
-  if(!validateForm(event)) {
-    return;
-  }
-
-    let form = event.target;
-    var buttons = document.querySelectorAll('input[type="submit"]');
-    for(var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('disabled',true)
+    if (!EMAIL_RE.test(val("reply_to"))) {
+      showPopup("Proszę wprowadzić poprawny adres email.");
+      return false;
     }
-    // these IDs from the previous steps
-    // printHelloWithRandomFailure()
-    // emailjs.sendForm('default_service', 'template_212ue69', this)
-    //     .then(() => {
-    //         console.log('SUCCESS!');
-    //     }, (error) => {
-    //         console.log('FAILED...', error);
-    //     });
-    emailjs.sendForm('default_service', 'template_212ue69', form)
-    .then(
-      (message) => {
-        showPopup('Wiadomość została wysłana, niedługo się z Tobą skontaktujemy.');
-        form.reset();
-      },
-      (error) => {
-        showPopup('Nie udało się wysłać wiadomości. Spróbuj ponownie za momencik.')
-      }
-    ).finally(() => {
-      for(var i = 0; i < buttons.length; i++) {
-        buttons[i].removeAttribute('disabled')
-      }
-    });
-}
+    return true;
+  }
 
-function validateForm(event) {
-  let name, email, message;
-  try {
+  function submitMail(event) {
+    event.preventDefault();
     const form = event.target;
-    name = form.querySelector('[name="from_name"]').value.trim();
-    email = form.querySelector('[name="reply_to"]').value.trim();
-    message = form.querySelector('[name="message"]').value.trim();
+    if (!validate(form)) return;
 
-  } catch (e) {
-    name = document.getElementById('from_name').value.trim();
-    email = document.getElementById('reply_to').value.trim();
-    message = document.getElementById('message').value.trim();
-  }
-
-  // Regular expression for basic email format validation
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  // Check if all fields are filled and if email matches the pattern
-  if (!name || !email || !message) {
-    showPopup("Proszę wypełnić wszystkie pola.");
-    return false;
-  } else if (!emailPattern.test(email)) {
-    showPopup("Proszę wprowadzić poprawny adres email.");
-    return false;
-  }
-
-  // If all checks pass, allow the form to be submitted
-  return true;
-}
-
-function showPopup(message) {
-  // Create the popup container
-  const popup = document.createElement('div');
-  popup.classList.add('popup-container');
-  
-  // Add the message text
-  popup.innerHTML = `
-    <span>${message}</span>
-    <button class="popup-close-btn" onclick="(function(el){ el.parentNode.removeChild(el); })(this.parentNode)">×</button>
-  `;
-
-  // Append the popup to the body
-  document.body.appendChild(popup);
-
-  // Set a timeout to automatically close the popup after 5 seconds
-  setTimeout(() => {
-    closePopup(popup);
-  }, 5000);
-}
-
-// Function to close the popup
-function closePopup(popupElement) {
-  try {
-    popupElement.parentNode.removeChild(popupElement);
-  } catch (ignore) {};
-}
-
-function printHelloWithRandomFailure() {
-  return new Promise((resolve, reject) => {
-    // Generate a random number between 0 and 1
-    const random = Math.random();
-
-    if (random > 0.5) { // Success case (50% chance)
-      console.log("Hello");
-      resolve("Success: Printed Hello");
-    } else { // Failure case (50% chance)
-      reject("Error: Failed to print Hello");
+    // Honeypot: real visitors never fill this field. Pretend success to bots.
+    const trap = form.querySelector('[name="website"]');
+    if (trap && trap.value) {
+      showPopup("Wiadomość została wysłana, niedługo się z Tobą skontaktujemy.");
+      form.reset();
+      return;
     }
-  });
-}
 
+    const buttons = form.querySelectorAll('[type="submit"]');
+    buttons.forEach((b) => b.setAttribute("disabled", true));
+    emailjs
+      .sendForm("default_service", "template_212ue69", form)
+      .then(
+        () => {
+          showPopup("Wiadomość została wysłana, niedługo się z Tobą skontaktujemy.");
+          form.reset();
+        },
+        () => showPopup("Nie udało się wysłać wiadomości. Spróbuj ponownie za momencik.")
+      )
+      .finally(() => buttons.forEach((b) => b.removeAttribute("disabled")));
+  }
+
+  document.querySelectorAll("#contact-form, #contact-form-big").forEach((form) => {
+    form.addEventListener("submit", submitMail);
+  });
+
+  function showPopup(message) {
+    const popup = document.createElement("div");
+    popup.className = "popup-container";
+    popup.setAttribute("role", "status");
+    const text = document.createElement("span");
+    text.textContent = message;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "popup-close-btn";
+    close.setAttribute("aria-label", "Zamknij");
+    close.textContent = "×";
+    close.addEventListener("click", () => popup.remove());
+    popup.append(text, close);
+    document.body.appendChild(popup);
+    setTimeout(() => popup.remove(), 5000);
+  }
 })();
