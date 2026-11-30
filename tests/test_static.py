@@ -57,7 +57,7 @@ def pages():
 
 
 def test_expected_pages_exist():
-    assert {"index.html", "about.html", "services.html", "contact.html"} <= set(PAGES)
+    assert {"index.html", "about.html", "services.html", "contact.html", "polityka-prywatnosci.html"} <= set(PAGES)
 
 
 @pytest.mark.parametrize("name", PAGES)
@@ -118,6 +118,8 @@ def test_no_third_party_requests_in_markup(name, pages):
 def test_consent_and_legal_links_present(name, pages):
     srcs = [a.get("src", "") for t, a in pages[name].tags if t == "script"]
     assert "assets/js/consent.js" in srcs
+    hrefs = [a.get("href") for t, a in pages[name].tags if t == "a"]
+    assert "polityka-prywatnosci.html" in hrefs
     assert pages[name].find("button", id="cookie-settings")
 
 
@@ -127,6 +129,7 @@ def test_forms_have_honeypot_and_email_type():
         for form in re.findall(r"<form.*?</form>", text, re.S):
             assert 'name="website"' in form, f"{name}: form without honeypot"
             assert 'type="email"' in form, f"{name}: form without type=email"
+            assert "polityka-prywatnosci.html" in form, f"{name}: form without privacy note"
 
 
 def test_no_removed_leftovers():
