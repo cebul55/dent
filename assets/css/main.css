@@ -1,3 +1,81 @@
+/* Self-hosted fonts (Roboto, Lato) – SIL Open Font License */
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/lato-normal-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/lato-normal-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/lato-normal-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/lato-normal-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/roboto-italic-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/roboto-italic-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/roboto-normal-300-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/roboto-normal-300-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /**
 * Template Name: Active
 * Template URL: https://bootstrapmade.com/active-bootstrap-website-template/
@@ -159,7 +237,7 @@ h6 {
   margin-right: 8px;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
   font-size: 32px;
   margin: 0;
   font-weight: 400;
@@ -1173,7 +1251,7 @@ section,
 .pricing .pricing-item .btn-buy {
   color: var(--accent-color);
   background-color: transparent;
-  border: 2px solid var(--accent-color);
+  border: 2px solid #1d7a2e;
   display: inline-block;
   padding: 10px 40px 12px 40px;
   border-radius: 50px;
@@ -2442,77 +2520,45 @@ section,
   margin-left: auto;
   margin-right: auto;
 }
-/* Vacation Banner Styles */
-.vacation-banner {
-  padding: 15px 0;
-  background-color: #fff3cd;
-  display: none;
-}
 
-.vacation-alert {
-  margin-bottom: 0;
+
+/* Cookie consent banner */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  background: #fff;
+  color: var(--default-color);
   border-radius: 8px;
-  background-color: #fff3cd;
-  border: 2px solid #ffc107;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
 }
+.cookie-banner p { margin: 0; flex: 1 1 320px; }
+.cookie-banner__actions { display: flex; gap: 8px; }
+.cookie-btn {
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 2px solid #1d7a2e;
+  background: #fff;
+  color: #1d7a2e;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cookie-btn[data-consent="accept"] { background: #1d7a2e; color: #fff; }
+.cookie-btn:focus-visible, .link-button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
 
-.vacation-alert strong {
-  color: #856404;
-}
-
-.vacation-alert .alert-link {
-  color: #34bf49;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.1em;
-}
-
-.vacation-alert .alert-link:hover {
-  color: #2a9a3a;
-  text-decoration: underline;
-}
-
-.vacation-alert .bi-exclamation-triangle-fill {
-  color: #ffc107;
-}
-
-/* Vacation Banner Styles */
-.vacation-banner {
-  position: sticky;
-  top: 80px;
-  padding: 15px 0;
-  background-color: #fff3cd;
-  z-index: 2;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.vacation-alert {
-  margin-bottom: 0;
-  border-radius: 8px;
-  background-color: #fff3cd;
-  border: 2px solid #ffc107;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.vacation-alert strong {
-  color: #856404;
-}
-
-.vacation-alert .alert-link {
-  color: #34bf49;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.1em;
-}
-
-.vacation-alert .alert-link:hover {
-  color: #2a9a3a;
-  text-decoration: underline;
-}
-
-.vacation-alert .bi-exclamation-triangle-fill {
-  color: #ffc107;
-}
+.link-button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.legal-links { font-size: 14px; }
+.legal-links a { color: inherit; text-decoration: underline; }
+.form-note { font-size: 12px; opacity: .75; margin: 8px 0 0; }
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
