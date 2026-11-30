@@ -48,6 +48,15 @@
   window.addEventListener("load", toggleScrollTop);
   document.addEventListener("scroll", toggleScrollTop);
 
+  /** Phone clicks -> GA4 event (sent only if the visitor accepted cookies; gtag is defined in consent.js) */
+  document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      if (typeof gtag === "function") {
+        gtag("event", "phone_click", { link_location: a.classList.contains("call-fab") ? "sticky" : "page" });
+      }
+    });
+  });
+
   /** Swiper sliders */
   window.addEventListener("load", () => {
     if (typeof Swiper === "undefined") return;

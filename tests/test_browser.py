@@ -205,6 +205,43 @@ def test_send_failure_shows_error(site, ctx, page):
     assert "Nie udało się" in page.locator(".popup-container").inner_text()
 
 
+# ---- sticky call button ---------------------------------------------------
+
+def test_call_button_on_mobile_appears_after_consent_choice(site, browser):
+    c = browser.new_context(viewport={"width": 390, "height": 800})
+    pg = c.new_page()
+    pg.goto(f"{site}/index.html", wait_until="networkidle")
+    fab = pg.locator(".call-fab")
+    assert not fab.is_visible()  # cookie banner is up, don't stack on top of it
+    pg.get_by_role("button", name="Odrzucam").click()
+    assert fab.is_visible()
+    assert fab.get_attribute("href") == "tel:504069700"
+    box, vp = fab.bounding_box(), pg.viewport_size
+    assert box["y"] + box["height"] <= vp["height"] and box["x"] >= 0
+    c.close()
+
+
+def test_call_button_hidden_on_desktop(site, page):
+    page.add_init_script("localStorage.setItem('consent-v1', JSON.stringify({analytics:false}))")
+    page.goto(f"{site}/index.html", wait_until="networkidle")
+    assert not page.locator(".call-fab").is_visible()
+
+
+def test_call_click_is_not_reported_without_consent(site, browser):
+    c = browser.new_context(viewport={"width": 390, "height": 800})
+    pg = c.new_page()
+    reqs = []
+    pg.on("request", lambda r: reqs.append(r.url))
+    pg.add_init_script("localStorage.setItem('consent-v1', JSON.stringify({analytics:false}))")
+    pg.goto(f"{site}/index.html", wait_until="networkidle")
+    pg.evaluate("document.querySelector('.call-fab').addEventListener('click', e => e.preventDefault())")
+    pg.locator(".call-fab").click()
+    pg.wait_for_timeout(200)
+    assert pg.evaluate("window.dataLayer.some(e => e[0] === 'event' && e[1] === 'phone_click')")
+    assert not any("google" in u for u in reqs)
+    c.close()
+
+
 def test_404_page_renders_from_a_nested_path(site, page):
     """Simulate GitHub Pages: unknown URL -> 404.html content, styles and scripts still load."""
     body = (ROOT / "404.html").read_text(encoding="utf-8")

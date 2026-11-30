@@ -170,6 +170,13 @@ def test_no_unused_vendor_dirs():
     assert vendor <= {"bootstrap", "bootstrap-icons", "swiper", "emailjs"}
 
 
+@pytest.mark.parametrize("name", PAGES)
+def test_sticky_call_button(name, pages):
+    fab = pages[name].find("a", **{"class": "call-fab"})
+    assert fab and fab[0]["href"] == "tel:504069700"
+    assert "Zadzwoń" in fab[0]["aria-label"]
+
+
 def test_404_page():
     """GitHub Pages serves /404.html for unknown URLs (from any path -> assets must be root-absolute)."""
     p = parse("404.html")
