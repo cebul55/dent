@@ -2562,3 +2562,30 @@ section,
 .legal-links a { color: inherit; text-decoration: underline; }
 .form-note { font-size: 12px; opacity: .75; margin: 8px 0 0; }
 .hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Sticky call button – phones and tablets only */
+.call-fab {
+  display: none;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  background: #1d7a2e;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.call-fab:hover, .call-fab:focus-visible { color: #fff; background: #15601f; }
+.call-fab:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.call-fab i { font-size: 18px; line-height: 1; }
+@media (max-width: 991.98px) {
+  .call-fab { display: inline-flex; }
+  body { padding-bottom: 76px; }
+  /* don't cover the consent banner; it appears first, the button right after */
+  body:has(.cookie-banner) .call-fab { display: none; }
+}
