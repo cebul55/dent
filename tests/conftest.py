@@ -6,7 +6,7 @@ import threading
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = sorted(p.name for p in ROOT.glob("*.html"))
+PAGES = sorted(p.name for p in ROOT.glob("*.html") if p.name != "404.html")  # 404.html has its own tests
 
 
 class _Quiet(http.server.SimpleHTTPRequestHandler):

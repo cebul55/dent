@@ -168,3 +168,18 @@ def test_image_budget():
 def test_no_unused_vendor_dirs():
     vendor = {p.name for p in (ROOT / "assets/vendor").iterdir()}
     assert vendor <= {"bootstrap", "bootstrap-icons", "swiper", "emailjs"}
+
+
+def test_404_page():
+    """GitHub Pages serves /404.html for unknown URLs (from any path -> assets must be root-absolute)."""
+    p = parse("404.html")
+    assert p.find("html")[0]["lang"] == "pl"
+    assert p.find("meta", name="robots")[0]["content"] == "noindex"
+    assert len([t for t, _ in p.tags if t == "h1"]) == 1
+    for t, a in p.tags:
+        for key in ("src", "href"):
+            ref = a.get(key)
+            if not ref or ref.startswith(("http", "mailto:", "tel:", "#")):
+                continue
+            assert ref.startswith("/"), f"404.html: {ref} must be root-absolute"
+            assert (ROOT / ref.split("#")[0].lstrip("/")).exists(), ref
