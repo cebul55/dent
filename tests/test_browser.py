@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 import pytest
 from playwright.sync_api import sync_playwright
 
-from conftest import PAGES
+from conftest import PAGES, ROOT
 
 GA = re.compile(r"googletagmanager\.com")
 EMAILJS = "**/api.emailjs.com/**"
@@ -203,3 +203,14 @@ def test_send_failure_shows_error(site, ctx, page):
     page.locator("#contact-form [type=submit]").click()
     page.locator(".popup-container").wait_for()
     assert "Nie udało się" in page.locator(".popup-container").inner_text()
+
+
+def test_404_page_renders_from_a_nested_path(site, page):
+    """Simulate GitHub Pages: unknown URL -> 404.html content, styles and scripts still load."""
+    body = (ROOT / "404.html").read_text(encoding="utf-8")
+    page.route("**/no/such/page.html", lambda r: r.fulfill(status=404, content_type="text/html", body=body))
+    page.goto(f"{site}/no/such/page.html", wait_until="networkidle")
+    assert "Nie znaleziono strony" in page.locator("h1").inner_text()
+    assert page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily").startswith("Roboto")
+    page.locator("a", has_text="Wróć na stronę główną").click()
+    page.wait_for_url("**/index.html")
