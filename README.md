@@ -20,3 +20,4 @@ CI runs the same on every push (`.github/workflows/test.yml`).
 
 - Images: WebP, max 1600 px wide. Convert new ones with Pillow (`Image.save(..., "WEBP", quality=76)`).
 - Analytics (GA4) loads only after the visitor accepts cookies (`assets/js/consent.js`).
+- `polityka-prywatnosci.html` is a draft – have it reviewed before relying on it.

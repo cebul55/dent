@@ -84,7 +84,8 @@
     b.setAttribute("aria-label", "Zgoda na pliki cookies");
     b.innerHTML =
       '<p>Używamy plików cookies Google Analytics wyłącznie do anonimowych statystyk odwiedzin – ' +
-      'tylko za Twoją zgodą. Możesz ją w każdej chwili zmienić.</p>' +
+      'tylko za Twoją zgodą. Możesz ją w każdej chwili zmienić. ' +
+      '<a href="polityka-prywatnosci.html">Polityka prywatności</a></p>' +
       '<div class="cookie-banner__actions">' +
       '<button type="button" class="cookie-btn" data-consent="reject">Odrzucam</button>' +
       '<button type="button" class="cookie-btn" data-consent="accept">Akceptuję</button>' +
