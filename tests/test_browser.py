@@ -207,6 +207,17 @@ def test_send_failure_shows_error(site, ctx, page):
 
 # ---- sticky call button ---------------------------------------------------
 
+def test_orthodontics_call_button_available_during_consent(site, page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(f"{site}/ortodoncja.html")
+    banner = page.locator("#cookie-banner").bounding_box()
+    call = page.locator(".call-fab")
+    assert banner["y"] + banner["height"] <= call.bounding_box()["y"]
+    call.click(trial=True)
+    page.get_by_role("button", name="Odrzucam").click()
+    call.click(trial=True)
+
+
 def test_call_button_on_mobile_appears_after_consent_choice(site, browser):
     c = browser.new_context(viewport={"width": 390, "height": 800})
     pg = c.new_page()

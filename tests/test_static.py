@@ -57,7 +57,7 @@ def pages():
 
 
 def test_expected_pages_exist():
-    assert {"index.html", "about.html", "services.html", "contact.html"} <= set(PAGES)
+    assert {"index.html", "about.html", "services.html", "ortodoncja.html", "contact.html"} <= set(PAGES)
 
 
 @pytest.mark.parametrize("name", PAGES)
