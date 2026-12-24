@@ -1,0 +1,161 @@
+.ortho-page {
+  --accent-color: #176942;
+  --nav-hover-color: var(--accent-color);
+  --ortho-tint: #f0f7f4;
+}
+
+.ortho-intro,
+.ortho-questions {
+  background: var(--ortho-tint);
+}
+
+.ortho-page .main section {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+.ortho-page .main p {
+  line-height: 1.65;
+  color: #374e56;
+}
+
+.ortho-page .main a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ortho-page .main a:hover {
+  color: #10482f;
+}
+
+.ortho-page .breadcrumb {
+  font-size: 0.9rem;
+}
+
+.ortho-intro h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
+}
+
+.ortho-lead {
+  font-size: clamp(1.125rem, 1.55vw, 1.35rem);
+}
+
+.ortho-page .main .ortho-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 2rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent-color);
+  text-decoration: none;
+}
+
+.ortho-page .main .ortho-call:hover {
+  background: #10482f;
+}
+
+.ortho-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 56%;
+  border-radius: 1rem;
+}
+
+.ortho-page h2 {
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.ortho-steps {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.ortho-steps h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.ortho-steps li::before {
+  content: counter(list-item);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  background: var(--ortho-tint);
+  color: var(--accent-color);
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.ortho-steps p {
+  margin-bottom: 0;
+}
+
+.ortho-questions details {
+  border-bottom: 1px solid #c8dcd3;
+}
+
+.ortho-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  color: var(--heading-color);
+  font-size: 1.125rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+.ortho-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.ortho-questions summary::after {
+  content: "";
+  flex: 0 0 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+  transform: rotate(45deg);
+  margin-right: 0.4rem;
+}
+
+.ortho-questions details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+@media (max-width: 991.98px) {
+  .ortho-page .header .logo .sitename {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .ortho-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Keep the phone available while the visitor chooses cookie settings. */
+  .ortho-page:has(.cookie-banner) .call-fab {
+    display: inline-flex;
+  }
+
+  .ortho-page .cookie-banner {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 92px - env(safe-area-inset-bottom));
+    overflow: auto;
+  }
+
+  .ortho-page .call-fab {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
